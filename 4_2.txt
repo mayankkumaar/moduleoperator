@@ -1,0 +1,25 @@
+//Verilog code
+
+module dff(D,clk,Q,Qbar);
+input D,clk;
+output Q,Qbar;
+reg Q,Qbar;
+always@(posedge clk)
+begin
+Q=D;
+Qbar=~D;
+end 
+endmodule	//Test bench
+
+
+module dfftest;
+reg clk,D;
+wire Q,Qbar;
+dff D1(D,clk,Q,Qbar);
+initial
+begin clk = 1'b0; D=1’b0; end
+always
+#5 clk=~clk;
+initial
+#10 D=1'b0;
+endmodule
